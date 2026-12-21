@@ -1,3 +1,12 @@
+% This document is copyright 2026 2027 David W. Hogg. All rights reserved.
+% -----
+
+% to-do items
+% -----------
+% - Figure out how to typeset company names?
+% - What, exactly, are the recommendations?
+% - How to make this far less preachy / high-horsey?
+
 \documentclass{article}
 
 % page layout and typesetting
@@ -8,8 +17,8 @@
 \sloppy\sloppypar\raggedbottom\frenchspacing
 \pagestyle{myheadings}
 \markright{\sffamily Hogg / Large language models and astrophysics}
-\renewcommand{\paragraph}[1]{\bigskip\par\noindent\textbf{#1}~---}
-\newcommand{\textitem}[1]{\smallskip\par\noindent\textit{#1}~---}
+\renewcommand{\paragraph}[1]{\addvspace{2ex}\par\noindent\textbf{#1}~---}
+\newcommand{\textitem}[1]{\addvspace{1ex}\par\noindent\textit{#1}~---}
 \newcommand{\documentname}{\textsl{white paper}}
 
 \begin{document}\thispagestyle{empty}
@@ -137,9 +146,24 @@ I am not one of those people.
 Indeed I have publicly proposed a (straw-person) ``ban-and-punish'' policy and rejected it \cite{why}.
 But I do understand why some of our colleagues and students choose never to use them.
 Here are a few reasons why you might not want to use an LLM, provided here to give strength to the objectors, and also to preserve the context in which this soon-to-be-outdated \documentname{} was written in 2027.
-\textitem{Corporate capture of science} Foo and bar.
-\textitem{Price or cost} Foo and bar.
-\textitem{Billionaires} Foo and bar.
+\textitem{Corporate capture of science}
+Many of us are already concerned that our research involves products from Apple, Microsoft, and Google;
+my group spends thousands of USD per year at these companies.
+The valuations of the companies (Anthropic, Google, OpenAI, and so on) that operate LLMs are predicated
+on enormous future revenue, far higher than thousands of USD per researcher.
+Indeed, if the current valuations are to be believed, the expectation is that every white-collar worker
+in the United States will be spending (or have spent on their behalf) on the order of $10^5$\,USD per year.
+That is, on this model, at fixed research funding, all astrophysics groups in the West would drop in size by a factor of two.
+\textitem{Price or cost}
+Quite apart from whether the valuations are correct, the price per token (the price per word of generated output) is set to rise dramatically.
+Right now we are using the LLMs ``for free'' (actually in many cases our institutions are paying something for some of it), but we certainly won't get them ``for free'' forever.
+\textitem{Billionaires}
+It is already shocking how much about academic science (and no natural science is more academic than astrophysics \cite{why}) is decided by very very rich people, or the trusts, foundations, and organizations that they built.\footnote{%
+Full disclosure:
+My research is currently supported by the Simons Foundation.
+Previously I have received generous research support from the Moore Foundation, the Keck Foundation, and the Sloan Foundation.}
+Use of the LLMs embeds the billionaire class in our research even more directly than ever before
+(though see above comments about Apple, Microsoft, and Google).
 \textitem{Fascism} Foo and bar.
 \textitem{Surveillance and privacy} Foo.
 \textitem{The environment} Foo and bar.
@@ -192,6 +216,13 @@ performed the critical actions, and wrote the critical code that generated the r
 Authorship is, fundamentally, about the provenance of our work and our results.
 
 HOGG: Something about plagiarism and how plagiarism connects to all this.
+
+HOGG: You might think the solution to all this is to \emph{just have the LLMs sign the paper}.
+This isn't possible; LLMs can't take the appropriate kinds of responsibility.
+See, for example, the statements by [journal editor associations].
+It's all related to the point that the LLMs don't have the right kind of persistence of experience and knowledge and LARA CAN YOU HELP HERE?
+This is all related to the point that the LLMs aren't in fact \emph{intelligent}, or at least not in my view.
+They are not \emph{AIs}.
 
 \section{Metacognition}
 HOGG: We all agree that a student who has an LLM do a physics problem set,
