@@ -6,6 +6,8 @@
 % - Figure out how to typeset company names?
 % - What, exactly, are the recommendations?
 % - How to make this far less preachy / high-horsey?
+% - Should the three rules of authorship get names and \textitem{} treatment? Yes.
+% - Change the textitem bullshit into some kind of defined list format, because LaTeX principles.
 
 \documentclass{article}
 
@@ -19,6 +21,8 @@
 \markright{\sffamily Hogg / Large language models and astrophysics}
 \renewcommand{\paragraph}[1]{\par\addvspace{2ex}\noindent\textbf{#1}~---}
 \newcommand{\textitem}[1]{\par\addvspace{1ex}\noindent\textit{#1}~---}
+\newcommand{\sectionname}{Section}
+\newcommand{\secref}[1]{\sectionname~\ref{#1}}
 \newcommand{\documentname}{\textsl{white paper}}
 
 \begin{document}\thispagestyle{empty}
@@ -137,6 +141,7 @@ And having less fun \cite{nataliefun}.
 Finally, I want to say one last thing before we start:
 Our field---and indeed all academic fields---have a zero-tolerance attitude towards plagiarism.
 The acceptable amount of plagiarism in your work is zero.
+Noone considers that position or rule to be extreme.
 Let's keep that in mind as we proceed.
 
 \section{What's wrong with the large language models?}
@@ -230,7 +235,7 @@ but that just enrages me:
 When I work with people, we are all learning together.
 When I work with the LLMs, my feedback bounces off.
 
-\smallskip
+\addvspace{1.5ex}
 That's a lot of reasons not to use the LLMs!
 Of course I still use the LLMs, and plan to continue,
 while we still have permission from all the various overlords in play.
@@ -247,7 +252,7 @@ like the rank-and-file is not using LLMs as much as they could or should be.
 This is probably related to other political differences that are stark in the academic sphere at this moment.\footnote{%
 Hogg say: How explicit should I be?}
 
-\section{What does it mean to be an author?}
+\section{What does it mean to be an author?}\label{sec:authorship}
 In the last decade, there has been a lot of discussion of authorship in our community.
 For one example of this discussion:
 Functions that used to be performed with no expectations of authorship are now expected to be associated with co-authorship on something.
@@ -266,12 +271,20 @@ There are, in that project, however, no automatic authorships.}
 When we discuss authorship, people sometimes move to ``it's complicated.''
 I don't agree; it's simple.
 There are three rules:
-\textsl{(1)}~Every author must have contributed something substantial to what's in the paper;
-\textsl{(2)}~At least some of the authors must endorse what's being reported in the paper; and
-\textsl{(3)}~The set of authors must be identical to, or a superset of, the set of people that produced every result, and wrote every word, in that paper.
+\textitem{1. Contribution} Every author must have contributed something substantial to what's in the paper.
+\textitem{2. Endorsement} At least some of the authors must endorse what's being reported in the paper.
+\textitem{3. Completeness}~The set of authors must be identical to, or a superset of, the complete set of people that produced every result, and wrote every word, in that paper.
 
-HOGG: Is it sufficient if all the authors just tested and proof read? No, certainly not.
-Imagine a student wrote the paper and I signed it and they didn't.
+\addvspace{1.5ex}
+Many people are struggling with the first of these rules; it is hard.
+It iss hard to judge what counts as ``substantial.''
+But most relevant to this discussion here is the third of these rules---completeness.
+Imagine that a student brought me a paper that I liked, and gave it to me, willingly, to do with as I wish.
+It's a gift.
+Now imagine that I agreed with all of the decisions in the paper and with all of the code and with all of the words and with all of the conclusions.
+Could I publish this paper under my own name, without including the student?
+No! Everyone agrees that this would not just be wrong, it would constitute egregious scientific misconduct.
+The third rule---that the set of authors be complete---is a critically important rule in our practices.
 
 Note that this is very different from the situation in legal writing or business writing.
 There is no assumption, when you get a letter from a lawyer, that the lawyer wrote the words in the letter.
@@ -280,19 +293,61 @@ Same with business writing.
 If a company CEO signs a letter apologizing for something,
 there is no implication that the CEO wrote the words.
 The only implication is that the CEO agrees with the words.
-In contrast, the author list of a scientific publication must be a superset of (or identical to)
-the set of all people that contributed to writing the words in the publication.
+In contrast, the author list of a scientific publication must obey the third rule---completeness.
+The author list must be a superset of (or identical to)
+the complete set of all people that contributed to writing the words in the publication.
 And also, I believe, a superset of (or identical to) the set of all people that made the critical decisions,
 performed the critical actions, and wrote the critical code that generated the results in the publication.
 Authorship is, fundamentally, about the provenance of our work and our results.
 
-HOGG: My POV on PhD dissertations,
-where there is a single author but many words were written by others.
+One consequence of this is that scientific authors who use ghost writers---Steven Hawking springs to mind\footnote{%
+I only know that Hawking used ghost writers because I happen to know one of them.
+Relevant to this piece:
+When I asked Gemini about the ghost writing by my friend (who I named by name and institution), it said in no uncertain terms that Steven Hawking has never employed any ghost writer, and especially not my friend; its long, confident answer includes the phrase ``there is no credible or documented evidence that [my friend] % Drexel University physicist David Goldberg
+ghostwrote any of Stephen Hawking's books.''
+When I asked Gemini to look at the CV of my friend, Gemini returns that his publicly searchable and readable CV ``explicitly states that he ghostwrote section introductions attributed to Stephen Hawking in one anthology and edited another.''
+Gemini answered confidently and wrongly, and then corrected itself when challenged, with no change in understanding.
+And note that I could never have found the truth if I didn't have extremely niche knowledge.}---%
+are thereby committing scientific misconduct.
+You may employ as many writers as you like, but you must put them on the author list if your work is scientific or academic.
+Some might forgive Hawking because his books are for the public.
+I don't!
+
+I am not putting forward the completeness rule because authors \emph{deserve credit}. They do!
+That is true, and the subject of another possible \documentname.
+I am saying this here because the author list is supposed to track \emph{the provenance of the literature}.
+We need to know where ideas and results came from, how they evolved, and how they are connected to one another,
+historically and intellectually.
+We also need to track the intellectual impact of results, and pursue and correct mistakes and errors.
+Author lists are critical to all of this.
+That is, authorship confers credit (not my point) and also establishes provenance (my point).
+
+I do know of many exceptions to my third rule (the rule of completeness).
+The most substantial violations of the completeness rule in my own world occur in PhD dissertations:
+A PhD dissertation has exactly and precisely one author.
+And yet in many cases the PhD dissertation is a compilation of papers, each of which was co-authored by the PhD candidate and multiple other researchers.
+How to reconcile this issue with the rule of completeness?
+When I am on a PhD committee, I request that the candidate put into the dissertation a clear statement of what parts of the dissertation are co-authored and what roles the co-authors played in those parts.
+This permits the committee to pass the dissertation work \emph{of the candidate}.
+And it establishes provenance for the scientific results in the dissertation.\footnote{%
+Over the years, I have been surprised that some of my colleagues push back on this, and think it is unnecessary to delineate what work was done, and what words were written, specifically, by the candidate.
+I even know cases in which the same, multi-author publication appears as a thesis chapter, verbatim, in two different students' dissertations.
+I don't think that's okay, unless it can be clearly delineated what parts were done and written by which candidate.}
 
 HOGG: My POV on huge collaborations.
 
-HOGG: Something about plagiarism and how plagiarism connects to all this.
+I mentioned at the beginning that we have an absolutely zero tolerance attitude towards plagiarism.
+Plagiarism is wrong, plain and simple.
+It is wrong for a range of reasons, including theft.
+But it is also wrong because it violates the completeness rule of authorship.
+Or really, the completeness rule of authorship is the rule that flows from the requirement of no plagiarism.
 
+HOGG: LLM contributions to papers.
+
+HOGG: Uh-oh there's a fourth rule:
+\textitem{4. Assumption of responsibility} Every author takes some responsibility, and thus every author must be the kind of entity that is capable of taking responsibility.
+
+\addvspace{1.5ex}
 HOGG: You might think the solution to all this is to \emph{just have the LLMs sign the paper}.
 This isn't possible; LLMs can't take the appropriate kinds of responsibility.
 See, for example, the statements by [journal editor associations].
@@ -300,7 +355,7 @@ It's all related to the point that the LLMs don't have the right kind of persist
 This is all related to the point that the LLMs aren't in fact \emph{intelligent}, or at least not in my view.
 They are not \emph{AIs}.
 
-\section{Metacognition}
+\section{Metacognition and command}
 HOGG: We all agree that a student who has an LLM do a physics problem set,
 and then reads the (probably correct) solution generated by the LLM,
 is not really learning physics properly.
@@ -318,6 +373,11 @@ HOGG: How the LLMs are undermining inter-personal relations.
 HOGG: How asking LLMs for help is replacing asking colleagues for help.
 
 HOGG: How the LLMs reduce our trust in one another.
+
+HOGG: But also: How, if we decide on using no LLMs in writing or code, trust is also undermined.
+Because now we have additional, untestable, requirements on everyone's work.
+
+HOGG: Come back to plagiarism here.
 
 \section{Access, inclusion, and global collaboration}
 HOGG: Arguments about ESL and language learners and those with language disabilities.
@@ -337,5 +397,44 @@ HOGG: Things about being fast.
 HOGG: Things about job-market and PhD-admission realities.
 
 \section{Policy recommendation}
+HOGG: Clear, brutal policy.
+
+HOGG: Follow this with lists of scenarios and permitted and non-permitted behavior.
+
+\section{The future}
+Many would say that I am writing this too late; that it is already out of date; and that all relevant ships have sailed.
+Scientific papers already contain many words and many lines of code written by LLMs.
+I don't know whether that's true (it is actually impossible to tell, which is part of the problem).
+But even if it is true, the story is certainly not over.
+
+One possibility is that we, as a field, will decide that LLM-generated code and words are completely acceptable,
+that authorship on publications does not imply complete understanding of all choices and methods,
+and author lists will not be complete in the sense of my third rule above in \secref{sec:authorship}.
+This is a choice we can make, as a community.
+And communities make choices in chaotic ways.
+Indeed, a community can make a choice that literally no individual member of that community likes.
+A community is not even in the same \emph{category} as its members.\footnote{%
+There is research in the management and business worlds about the decisions of companies.
+Even companies filled with good employees and executives make very bad decisions \cite{something}.}
+
+Another possibility is that we, as a field, will reaffirm our beliefs about authorship, provenance, and command over our work.
+This will lead us to a messy situation of assessing and debating what has been done by what and how.
+After all, as the LLMs improve, even if their veracity doesn't improve, the similarity of their outputs to human output
+definitely improves.
+If we make the choice to work along what's written in this \documentname, we will have to figure out how to do so in a way that re-builds and supports our networks of trust.
+
+Oddly, both of these choices relate to trust.
+If we make the first choice, we won't really trust any of our results; no author---not even any set of authors---will be fully in command of the content of any of their papers.
+If we make the second, we probably won't fully trust each other, since it will be so easy (and so tempting for many) to pass off LLM-generated work as our own.
+
+There is a third way, which is hard to design, but it is supported possibly by projects like Valency and [whatever thing]:
+This is that we fork the literature into two streams.
+One stream is openly executed and written (or really co-executed and co-written) by LLMs.
+The other obeys the principles of authorship laid out in \secref{sec:authorship}.
+How these two streams are managed and maintained is hard for me to imagine, and the citation networks and interactions across the two streams will be complex at best.
+
+I don't know how this can play out successfully.
+I don't, personally, think that the machines are going to rise up and kill us all.
+But they might rise up and kill astrophysics.
 
 \end{document}
